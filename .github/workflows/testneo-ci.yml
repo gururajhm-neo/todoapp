@@ -62,7 +62,8 @@ jobs:
             "PyYAML>=6.0" \
             "structlog>=23.0" \
             "numpy>=1.24.0" \
-            "Pillow>=10.0"
+            "Pillow>=10.0" \
+            "groq>=0.4.0"
           
           # Install Chromium browser for Playwright
           playwright install chromium
@@ -219,4 +220,3 @@ jobs:
               print(f'❌ Invalid JSON response: {e}')
               sys.exit(1)
           "
-
