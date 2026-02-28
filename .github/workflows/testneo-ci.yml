@@ -44,22 +44,22 @@ jobs:
           
           # Core CI runner dependencies (needed before bundle extraction)
           pip install \
-            playwright>=1.40.0 \
+            "playwright>=1.40.0" \
             psutil \
-            python-dotenv==1.0.0 \
-            requests==2.32.3 \
-            httpx==0.25.2 \
-            pydantic>=2.0 \
-            pydantic-settings>=2.0 \
-            sqlalchemy>=1.4,<2.0 \
-            aiofiles>=23.0 \
-            openai>=1.0 \
-            langchain>=0.2 \
-            langchain-community>=0.2 \
+            "python-dotenv==1.0.0" \
+            "requests==2.32.3" \
+            "httpx==0.25.2" \
+            "pydantic>=2.0" \
+            "pydantic-settings>=2.0" \
+            "sqlalchemy>=1.4,<2.0" \
+            "aiofiles>=23.0" \
+            "openai>=1.0" \
+            "langchain>=0.2" \
+            "langchain-community>=0.2" \
             "langgraph>=0.2,<0.3" \
-            PyYAML>=6.0 \
-            structlog>=23.0 \
-            numpy>=1.24.0
+            "PyYAML>=6.0" \
+            "structlog>=23.0" \
+            "numpy>=1.24.0"
           
           # Install Chromium browser for Playwright
           playwright install chromium
