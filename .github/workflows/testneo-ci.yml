@@ -153,10 +153,21 @@ jobs:
           echo "Build: $BUILD_NUM"
           echo "Release: $REL_NAME"
           
+          # Determine tags based on trigger event
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            TAGS='["sanity", "cicd"]'
+          elif [ "$GITHUB_REF_NAME" = "main" ] || [ "$GITHUB_REF_NAME" = "master" ]; then
+            TAGS='["smoke", "cicd"]'
+          else
+            TAGS='["cicd"]'
+          fi
+          
+          echo "Tags: $TAGS"
+          
           RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$TESTNEO_SERVER/api/web/v1/ci/trigger" \
             -H "X-API-Key: $TESTNEO_API_KEY" \
             -H "Content-Type: application/json" \
-            -d "{\"project_id\": $TESTNEO_PROJECT_ID, \"tags\": [\"cicd\"], \"branch\": \"$GITHUB_REF_NAME\", \"commit_sha\": \"$GITHUB_SHA\", \"triggered_by\": \"github_actions\", \"github_run_id\": \"$GITHUB_RUN_ID\", \"build_number\": \"$BUILD_NUM\", \"release_name\": \"$REL_NAME\"}")
+            -d "{\"project_id\": $TESTNEO_PROJECT_ID, \"tags\": $TAGS, \"branch\": \"$GITHUB_REF_NAME\", \"commit_sha\": \"$GITHUB_SHA\", \"triggered_by\": \"github_actions\", \"github_run_id\": \"$GITHUB_RUN_ID\", \"build_number\": \"$BUILD_NUM\", \"release_name\": \"$REL_NAME\"}")
           
           HTTP_CODE=$(echo "$RESPONSE" | tail -1)
           BODY=$(echo "$RESPONSE" | sed '$d')
