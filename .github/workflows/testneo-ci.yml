@@ -96,9 +96,13 @@ jobs:
           ls -lh agent.py batch_publisher.py
 
       - name: Setup TestNeo Backend Code
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "📦 Cloning TestNeo backend for agent dependencies..."
-          git clone --depth 1 https://github.com/gururajhm/testneo-api.git testneo-backend
+          
+          # Clone using GitHub token for authentication (works with private repos)
+          git clone --depth 1 https://oauth2:${GITHUB_TOKEN}@github.com/gururajhm/testneo-api.git testneo-backend
           
           # Create app symlink so agent can import
           ln -sf testneo-backend/app app
