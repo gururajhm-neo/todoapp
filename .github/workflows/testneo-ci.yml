@@ -4,8 +4,12 @@ on:
     branches: [ main, staging, develop, testneoDevWebApiVSCodeExt ]
   pull_request:
     branches: [ main ]
-  workflow_dispatch:  # Manual trigger22
+  workflow_dispatch:
     inputs:
+      tags:
+        description: 'Test tags (comma-separated, e.g. "smoke,sanity" or "regression"). Default: cicd'
+        required: false
+        default: 'cicd'
       build_number:
         description: 'Build number/version (e.g. "Build 2.1", "v2.1.0"). Auto-generated from branch+SHA if empty.'
         required: false
@@ -153,13 +157,13 @@ jobs:
           echo "Build: $BUILD_NUM"
           echo "Release: $REL_NAME"
           
-          # Determine tags based on trigger event
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            TAGS='["sanity", "cicd"]'
-          elif [ "$GITHUB_REF_NAME" = "main" ] || [ "$GITHUB_REF_NAME" = "master" ]; then
-            TAGS='["smoke", "cicd"]'
-          else
+          # Parse tags (manual input or default to "cicd")
+          TAGS_INPUT="${{ github.event.inputs.tags }}"
+          if [ -z "$TAGS_INPUT" ]; then
             TAGS='["cicd"]'
+          else
+            # Convert comma-separated tags to JSON array: "smoke,sanity" -> ["smoke","sanity"]
+            TAGS="[\"$(echo "$TAGS_INPUT" | sed 's/,/","/g')\"]"
           fi
           
           echo "Tags: $TAGS"
