@@ -38,17 +38,28 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Only install Python deps if requirements.txt exists
-          if [ -f requirements.txt ]; then
-            echo "📦 Installing Python dependencies..."
-            pip install -r requirements.txt
-          else
-            echo "⚠️ No requirements.txt found - skipping Python dependencies"
-          fi
+          echo "📦 Installing TestNeo agent dependencies..."
           
-          # Always install essential packages for TestNeo agent
-          pip install psutil playwright
+          # Core agent dependencies (from runner/requirements.txt + agent imports)
+          pip install --upgrade pip
+          pip install \
+            playwright>=1.40.0 \
+            psutil \
+            python-dotenv==1.0.0 \
+            requests==2.32.3 \
+            httpx==0.25.2 \
+            fastapi==0.104.1 \
+            sqlalchemy==1.4.53 \
+            pydantic==2.11.5
+          
+          # Install Chromium browser for Playwright
           playwright install chromium
+          
+          # Install project-specific dependencies if they exist
+          if [ -f requirements.txt ]; then
+            echo "📦 Installing project requirements.txt..."
+            pip install -r requirements.txt
+          fi
 
       - name: Install system dependencies
         run: |
@@ -171,4 +182,4 @@ jobs:
               print(f'❌ Invalid JSON response: {e}')
               sys.exit(1)
           "
-          
+
