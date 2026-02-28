@@ -38,8 +38,16 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
-          pip install psutil
+          # Only install Python deps if requirements.txt exists
+          if [ -f requirements.txt ]; then
+            echo "📦 Installing Python dependencies..."
+            pip install -r requirements.txt
+          else
+            echo "⚠️ No requirements.txt found - skipping Python dependencies"
+          fi
+          
+          # Always install essential packages for TestNeo agent
+          pip install psutil playwright
           playwright install chromium
 
       - name: Install system dependencies
@@ -50,32 +58,23 @@ jobs:
             libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 \
             libcairo2 libasound2t64 libatspi2.0-0 libxshmfence1
 
-      - name: Copy runner files to root
+      - name: Download TestNeo Agent
         run: |
-          cp runner/agent.py .
-          cp runner/batch_publisher.py .
-
-      - name: Create .env file from secrets
-        run: |
-          echo "🔐 Creating app/.env from GitHub Secrets..."
-          cat > app/.env << 'EOF'
-          # Generated from GitHub Secrets for CI/CD
-          GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL=llama-3.3-70b-versatile
-          GROQ_MAX_REQUESTS=100
-          GROQ_MAX_TOKENS=32768
+          echo "📥 Downloading TestNeo agent files..."
           
-          AZURE_OPENAI_API_KEY=${{ secrets.AZURE_OPENAI_API_KEY }}
-          AZURE_OPENAI_ENDPOINT=${{ secrets.AZURE_OPENAI_ENDPOINT }}
-          OPENAI_API_TYPE=azure
-          OPENAI_API_VERSION=2024-08-01-preview
-          AZURE_MODEL_DEPLOYMENT_NAME=gpt-4o
-          #Test
-          # Add other necessary env vars here
-          EOF
-          echo "✅ app/.env created"
-          echo "Verifying file exists:"
-          ls -l app/.env
+          # Check if runner files exist locally, otherwise download from server
+          if [ -f runner/agent.py ] && [ -f runner/batch_publisher.py ]; then
+            echo "✅ Using local runner files"
+            cp runner/agent.py .
+            cp runner/batch_publisher.py .
+          else
+            echo "⚠️ Local runner not found - downloading from TestNeo server"
+            curl -sf "${{ secrets.TESTNEO_SERVER }}/api/web/v1/ci/agent-files/agent.py" -o agent.py
+            curl -sf "${{ secrets.TESTNEO_SERVER }}/api/web/v1/ci/agent-files/batch_publisher.py" -o batch_publisher.py
+          fi
+          
+          # Verify files were created
+          ls -l agent.py batch_publisher.py
 
       - name: Trigger TestNeo CI Job
         id: trigger
@@ -136,22 +135,38 @@ jobs:
           python3 agent.py
       
       - name: Check Results
-        if: always()
+        if: always() && steps.trigger.outputs.JOB_ID != ''
         env:
           TESTNEO_SERVER: ${{ secrets.TESTNEO_SERVER }}
           TESTNEO_API_KEY: ${{ secrets.TESTNEO_API_KEY }}
           JOB_ID: ${{ steps.trigger.outputs.JOB_ID }}
         run: |
-          echo "📊 Fetching results..."
-          curl -sf "$TESTNEO_SERVER/api/web/v1/ci/status/$JOB_ID" \
-            -H "X-API-Key: $TESTNEO_API_KEY" | python3 -c "
+          echo "📊 Fetching results for job $JOB_ID..."
+          
+          RESPONSE=$(curl -s -w "\n%{http_code}" "$TESTNEO_SERVER/api/web/v1/ci/status/$JOB_ID" \
+            -H "X-API-Key: $TESTNEO_API_KEY")
+          
+          HTTP_CODE=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "❌ Failed to fetch results (HTTP $HTTP_CODE)"
+            echo "Response: $BODY"
+            exit 1
+          fi
+          
+          echo "$BODY" | python3 -c "
           import sys, json
-          d = json.load(sys.stdin)
-          print(f'Status: {d[\"status\"]}')
-          print(f'Passed: {d[\"passed\"]}')  
-          print(f'Failed: {d[\"failed\"]}')
-          print(f'Total:  {d[\"total\"]}')
-          print(f'📊 Report: $TESTNEO_SERVER/web/ci/report/$JOB_ID')
-          sys.exit(0 if d['failed'] == 0 else 1)
+          try:
+              d = json.load(sys.stdin)
+              print(f'Status: {d[\"status\"]}')
+              print(f'Passed: {d[\"passed\"]}')
+              print(f'Failed: {d[\"failed\"]}')
+              print(f'Total:  {d[\"total\"]}')
+              print(f'📊 Report: $TESTNEO_SERVER/web/ci/report/$JOB_ID')
+              sys.exit(0 if d['failed'] == 0 else 1)
+          except json.JSONDecodeError as e:
+              print(f'❌ Invalid JSON response: {e}')
+              sys.exit(1)
           "
 
