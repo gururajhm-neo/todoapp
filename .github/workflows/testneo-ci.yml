@@ -59,22 +59,30 @@ jobs:
             libcairo2 libasound2t64 libatspi2.0-0 libxshmfence1
 
       - name: Download TestNeo Agent
+        env:
+          TESTNEO_SERVER: ${{ secrets.TESTNEO_SERVER }}
+          TESTNEO_API_KEY: ${{ secrets.TESTNEO_API_KEY }}
         run: |
-          echo "📥 Downloading TestNeo agent files..."
+          echo "📥 Downloading TestNeo agent from server..."
           
-          # Check if runner files exist locally, otherwise download from server
-          if [ -f runner/agent.py ] && [ -f runner/batch_publisher.py ]; then
-            echo "✅ Using local runner files"
-            cp runner/agent.py .
-            cp runner/batch_publisher.py .
-          else
-            echo "⚠️ Local runner not found - downloading from TestNeo server"
-            curl -sf "${{ secrets.TESTNEO_SERVER }}/api/web/v1/ci/agent-files/agent.py" -o agent.py
-            curl -sf "${{ secrets.TESTNEO_SERVER }}/api/web/v1/ci/agent-files/batch_publisher.py" -o batch_publisher.py
+          # Download agent files from TestNeo server (single source of truth)
+          curl -f -H "X-API-Key: $TESTNEO_API_KEY" \
+            "$TESTNEO_SERVER/api/web/v1/ci/agent-files/agent.py" \
+            -o agent.py
+          
+          curl -f -H "X-API-Key: $TESTNEO_API_KEY" \
+            "$TESTNEO_SERVER/api/web/v1/ci/agent-files/batch_publisher.py" \
+            -o batch_publisher.py
+          
+          # Verify files were downloaded
+          if [ ! -f agent.py ] || [ ! -f batch_publisher.py ]; then
+            echo "❌ Failed to download agent files"
+            exit 1
           fi
           
-          # Verify files were created
-          ls -l agent.py batch_publisher.py
+          echo "✅ Agent files downloaded successfully:"
+          ls -lh agent.py batch_publisher.py
+
 
       - name: Trigger TestNeo CI Job
         id: trigger
@@ -169,4 +177,3 @@ jobs:
               print(f'❌ Invalid JSON response: {e}')
               sys.exit(1)
           "
-
