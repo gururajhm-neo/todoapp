@@ -61,18 +61,12 @@ jobs:
       - name: Download TestNeo Agent
         env:
           TESTNEO_SERVER: ${{ secrets.TESTNEO_SERVER }}
-          TESTNEO_API_KEY: ${{ secrets.TESTNEO_API_KEY }}
         run: |
           echo "📥 Downloading TestNeo agent from server..."
           
           # Download agent files from TestNeo server (single source of truth)
-          curl -f -H "X-API-Key: $TESTNEO_API_KEY" \
-            "$TESTNEO_SERVER/api/web/v1/ci/agent-files/agent.py" \
-            -o agent.py
-          
-          curl -f -H "X-API-Key: $TESTNEO_API_KEY" \
-            "$TESTNEO_SERVER/api/web/v1/ci/agent-files/batch_publisher.py" \
-            -o batch_publisher.py
+          curl -f "$TESTNEO_SERVER/api/web/v1/ci/agent-files/agent.py" -o agent.py
+          curl -f "$TESTNEO_SERVER/api/web/v1/ci/agent-files/batch_publisher.py" -o batch_publisher.py
           
           # Verify files were downloaded
           if [ ! -f agent.py ] || [ ! -f batch_publisher.py ]; then
@@ -177,3 +171,4 @@ jobs:
               print(f'❌ Invalid JSON response: {e}')
               sys.exit(1)
           "
+
