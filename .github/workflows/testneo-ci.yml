@@ -40,17 +40,26 @@ jobs:
         run: |
           echo "📦 Installing TestNeo agent dependencies..."
           
-          # Core agent dependencies (from runner/requirements.txt + agent imports)
           pip install --upgrade pip
+          
+          # Core CI runner dependencies (needed before bundle extraction)
           pip install \
             playwright>=1.40.0 \
             psutil \
             python-dotenv==1.0.0 \
             requests==2.32.3 \
             httpx==0.25.2 \
-            fastapi==0.104.1 \
-            sqlalchemy==1.4.53 \
-            pydantic==2.11.5
+            pydantic>=2.0 \
+            pydantic-settings>=2.0 \
+            sqlalchemy>=1.4,<2.0 \
+            aiofiles>=23.0 \
+            openai>=1.0 \
+            langchain>=0.2 \
+            langchain-community>=0.2 \
+            "langgraph>=0.2,<0.3" \
+            PyYAML>=6.0 \
+            structlog>=23.0 \
+            numpy>=1.24.0
           
           # Install Chromium browser for Playwright
           playwright install chromium
@@ -69,15 +78,14 @@ jobs:
             libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 \
             libcairo2 libasound2t64 libatspi2.0-0 libxshmfence1
 
-      - name: Download TestNeo Agent
+      - name: Download TestNeo Agent & Engine Bundle
         env:
           TESTNEO_SERVER: ${{ secrets.TESTNEO_SERVER }}
           TESTNEO_API_KEY: ${{ secrets.TESTNEO_API_KEY }}
         run: |
           echo "📥 Downloading TestNeo agent from server..."
           
-          # Download agent files from TestNeo server (single source of truth)
-          # Production: Requires API key authentication
+          # 1. Download CI runner agent files (single source of truth)
           curl -f -H "X-API-Key: $TESTNEO_API_KEY" \
             "$TESTNEO_SERVER/api/web/v1/ci/agent-files/agent.py" \
             -o agent.py
@@ -86,32 +94,33 @@ jobs:
             "$TESTNEO_SERVER/api/web/v1/ci/agent-files/batch_publisher.py" \
             -o batch_publisher.py
           
-          # Verify files were downloaded
+          # 2. Download engine bundle (NLP→Playwright engine + dependencies)
+          # Auth-gated: requires valid API key (UserAPIKey or Agent key)
+          echo "📦 Downloading TestNeo engine bundle..."
+          curl -f "$TESTNEO_SERVER/api/web/v1/agents/download-bundle?api_key=$TESTNEO_API_KEY" \
+            -o testneo-engine-bundle.zip
+          
+          # 3. Extract engine bundle (creates app/ directory with web_automation engine)
+          echo "📦 Extracting engine bundle..."
+          unzip -qo testneo-engine-bundle.zip
+          rm testneo-engine-bundle.zip
+          
+          # 4. Verify everything is in place
           if [ ! -f agent.py ] || [ ! -f batch_publisher.py ]; then
             echo "❌ Failed to download agent files"
             exit 1
           fi
           
-          echo "✅ Agent files downloaded successfully:"
+          if [ ! -d app/web_automation ]; then
+            echo "❌ Failed to extract engine bundle (app/web_automation/ missing)"
+            exit 1
+          fi
+          
+          echo "✅ Agent + Engine ready:"
           ls -lh agent.py batch_publisher.py
-
-      - name: Setup TestNeo Backend Code
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          echo "📦 Cloning TestNeo backend for agent dependencies..."
-          
-          # Clone using GitHub token for authentication (works with private repos)
-          git clone --depth 1 https://oauth2:${GITHUB_TOKEN}@github.com/gururajhm/testneo-api.git testneo-backend
-          
-          # Create app symlink so agent can import
-          ln -sf testneo-backend/app app
-          
-          # Create empty .env so agent doesn't complain
-          mkdir -p app
-          touch app/.env
-          
-          echo "✅ Backend code ready"
+          echo "📂 Engine modules:"
+          find app/web_automation -name "*.py" | head -20
+          echo "  ... $(find app/web_automation -name '*.py' | wc -l) total .py files"
 
 
       - name: Trigger TestNeo CI Job
