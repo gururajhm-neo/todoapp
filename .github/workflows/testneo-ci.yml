@@ -26,6 +26,8 @@ jobs:
       TESTNEO_BATCH_SIZE: "10"        # Publish results every 10 tests
       TESTNEO_TEST_TIMEOUT: "600"     # 10 min max per test
       SKIP_RESOURCE_CHECK: "true"     # Skip resource checks in CI
+      TESTNEO_AGENT_MODE: "true"      # Skip DB/model imports in engine bundle
+      AGENT_MODE: "true"              # Legacy flag (some code checks this)
     
     steps:
       - name: Checkout code
@@ -59,7 +61,8 @@ jobs:
             "langgraph>=0.2,<0.3" \
             "PyYAML>=6.0" \
             "structlog>=23.0" \
-            "numpy>=1.24.0"
+            "numpy>=1.24.0" \
+            "Pillow>=10.0"
           
           # Install Chromium browser for Playwright
           playwright install chromium
