@@ -1,0 +1,11 @@
+# Positive API: Verify task create API [17166]
+# Verify task create API
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Send POST request to {{base_url}}/tasks
+Wait for response
+Verify response status code is 201
+Verify response contains created task
+Note the current task count
+Verify task count matches expected count

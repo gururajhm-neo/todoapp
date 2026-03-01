@@ -1,0 +1,12 @@
+# Edge UI: Verify edge case login handling [95828]
+# Verify edge case login handling
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/login
+Wait for page to load completely
+Enter invalid username and password
+Click the 'Login' button
+Wait for 2 seconds
+Verify error message appears
+Verify user is not redirected to dashboard

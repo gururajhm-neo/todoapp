@@ -1,0 +1,16 @@
+# Positive UI: Verify email validation [82348]
+# Verify email validation
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/email
+Wait for page to load completely
+Enter valid email address
+Click the 'Submit' button
+Wait for 2 seconds
+Verify email validation success message appears
+Verify email is sent successfully
+Note the current email status
+Verify email status matches expected status
+Verify email validation form is still visible
+Verify email validation form is still functional

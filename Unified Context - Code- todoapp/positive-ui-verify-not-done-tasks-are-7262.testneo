@@ -1,0 +1,13 @@
+# Positive UI: Verify not done tasks are [7262]
+# Verify not done tasks are displayed
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks/notdone
+Wait for page to load completely
+Verify not done tasks are displayed
+Note the current not done task count
+Verify not done task count matches expected count
+Verify not done tasks are sorted correctly
+Verify not done tasks are filterable
+Verify not done tasks are searchable

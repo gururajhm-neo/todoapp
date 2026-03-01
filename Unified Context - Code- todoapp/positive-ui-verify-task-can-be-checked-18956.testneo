@@ -1,0 +1,11 @@
+# Positive UI: Verify task can be checked [18956]
+# Verify task can be checked
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks
+Wait for page to load completely
+Click the 'Check' button
+Verify task is checked successfully
+Note the current task status
+Verify task status matches expected status

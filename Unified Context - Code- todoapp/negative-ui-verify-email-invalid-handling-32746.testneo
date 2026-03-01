@@ -1,0 +1,16 @@
+# Negative UI: Verify email invalid handling [32746]
+# Verify email invalid handling
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/email
+Wait for page to load completely
+Enter invalid email address
+Click the 'Submit' button
+Wait for 2 seconds
+Verify email validation failure message appears
+Verify email is not sent
+Note the current error message
+Verify error message matches expected message
+Verify email validation form is still visible
+Verify email validation form is still functional

@@ -1,0 +1,9 @@
+# Negative API: Verify API login error handling [25824]
+# Verify API login error handling
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Send invalid login request to {{base_url}}/login
+Wait for response
+Verify response status code is 401
+Verify response contains error message

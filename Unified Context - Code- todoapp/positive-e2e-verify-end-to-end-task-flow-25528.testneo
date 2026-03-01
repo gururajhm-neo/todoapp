@@ -1,0 +1,16 @@
+# Positive E2E: Verify end-to-end task flow [25528]
+# Verify end-to-end task flow
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks
+Wait for page to load completely
+Click the 'Add Task' button
+Enter valid task details
+Click the 'Submit' button
+Wait for 2 seconds
+Verify task is added successfully
+Click the 'Check' button
+Verify task is checked successfully
+Click the 'Delete' button
+Verify task is deleted successfully

@@ -1,0 +1,6 @@
+Navigate to http://localhost:3000/login
+Fill Email with "standard_user"
+Fill Password with "secret_sauce"
+wait for 3 seconds
+Click on "Sign In" button
+Wait for 2 seconds

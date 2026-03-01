@@ -1,0 +1,17 @@
+# Positive UI: Verify successful login [64021]
+# Verify successful login
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/login
+Wait for page to load completely
+Enter valid username and password
+Click the 'Login' button
+Wait for 2 seconds
+Verify login success message appears
+Verify user is redirected to dashboard
+Note the current user role
+Verify user role matches expected role
+Verify dashboard is displayed
+Verify all dashboard elements are visible
+Verify dashboard is functional

@@ -1,0 +1,10 @@
+# Negative UI: Verify negative task handling [4197]
+# Verify negative task handling
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks
+Wait for page to load completely
+Click the 'Delete' button
+Verify task is not deleted
+Verify error message appears

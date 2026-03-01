@@ -1,0 +1,11 @@
+# Positive API: Verify task delete API [14838]
+# Verify task delete API
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Send DELETE request to {{base_url}}/tasks/:id
+Wait for response
+Verify response status code is 204
+Verify task is deleted
+Note the current task count
+Verify task count matches expected count

@@ -1,0 +1,17 @@
+# Negative UI: Verify login failure handling [43095]
+# Verify login failure handling
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/login
+Wait for page to load completely
+Enter invalid username and password
+Click the 'Login' button
+Wait for 2 seconds
+Verify login failure message appears
+Verify user is not redirected to dashboard
+Note the current error message
+Verify error message matches expected message
+Verify login form is still visible
+Verify login form is still functional
+Verify user can try again
