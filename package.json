@@ -48,6 +48,6 @@
     "@types/styled-components": "^5.1.26"
   },
   "engines": {
-    "node": "18.x"
+    "node": "24.x"
   }
 }
