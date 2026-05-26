@@ -1,0 +1,12 @@
+# Add Modal Validation [40930]
+# Validate add modal functionality
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Click the 'Add Task' button
+Wait for add modal to appear
+Verify add modal is displayed
+Note the add modal
+Verify add modal is correct

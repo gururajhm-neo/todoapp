@@ -1,0 +1,13 @@
+# Delete Modal Validation [46877]
+# Validate delete modal functionality
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Click on a task to view details
+Click the 'Delete Task' button
+Wait for delete modal to appear
+Verify delete modal is displayed
+Note the delete modal
+Verify delete modal is correct

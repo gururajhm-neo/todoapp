@@ -1,0 +1,12 @@
+# Positive UI: Validate task list rendering [68076]
+# Validate task list rendering
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Verify task list is displayed
+Note the number of tasks in the list
+Verify task list is rendered correctly
+Click on a task to view details
+Verify task details page loads correctly

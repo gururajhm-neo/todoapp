@@ -1,0 +1,14 @@
+# Invalid Task Creation [78048]
+# Validate error handling for invalid task creation
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Click the 'Add Task' button
+Enter invalid task title and description
+Click the 'Create Task' button
+Wait for error message to appear
+Verify error message is displayed
+Note the error message
+Verify error message is correct

@@ -1,0 +1,15 @@
+# Positive UI: Validate task update functionality [22257]
+# Validate task update functionality
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Click on a task to view details
+Click the 'Edit Task' button
+Update task title and description
+Click the 'Save Changes' button
+Wait for task to be updated
+Verify task details are updated correctly
+Note the updated task details
+Verify task list is updated correctly

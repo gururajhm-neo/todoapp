@@ -1,0 +1,10 @@
+# Task API Integration [70474]
+# Validate task API integration
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Send a GET request to {{base_url}}/tasks API endpoint
+Wait for response to be received
+Verify response is in JSON format
+Note the response data
+Verify response data is correct

@@ -1,0 +1,16 @@
+# Positive UI: Validate task creation functionality [73317]
+# Validate task creation functionality
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Navigate to {{base_url}}/tasks page
+Wait for page to load completely
+Click the 'Add Task' button
+Enter task title and description
+Click the 'Create Task' button
+Wait for task to be added to the list
+Verify task is displayed in the list
+Note the task ID for later reference
+Verify task details are correct
+Click on the task to view details
+Verify task details page loads correctly

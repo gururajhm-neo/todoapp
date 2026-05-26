@@ -1,0 +1,10 @@
+# Error Handling for Task API [50389]
+# Validate error handling for task API
+# Generated from code analysis
+# Tags: @unified-context @ai-generated @positive @negative @edge
+
+Send an invalid request to {{base_url}}/tasks API endpoint
+Wait for error response to be received
+Verify error response is in JSON format
+Note the error response data
+Verify error response data is correct
