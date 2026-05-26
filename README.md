@@ -30,11 +30,31 @@ Obs.: currently, the "edit task" and adding or removing categories functionaliti
 ## Usage
 If you want to try this project yourself:
 1. Install Node on your machine, via https://nodejs.org/en/.
-2. Install Yarn on your machine via terminal command: `sudo npm install -g yarn`
-3. Install Git on your machine, via https://git-scm.com/downloads.
-4. Clone this repository to your machine. (more on how to do this [here](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository))
-5. Run ```yarn install``` on the terminal, inside the folder where you downloaded the project, to install all used dependencies.
-6. Run `yarn start` to run the project on your browser.
+2. Install Git on your machine, via https://git-scm.com/downloads.
+3. Clone this repository to your machine. (more on how to do this [here](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository))
+4. Install dependencies:
+	- with npm: `npm install`
+	- or with Yarn: `yarn`
+5. Start the app:
+	- with npm: `npm start`
+	- or with Yarn: `yarn start`
+
+## Free hosting options
+You can host this app for free on:
+- Vercel
+- Netlify
+- Cloudflare Pages
+- GitHub Pages
+
+### Deploy to Vercel
+1. Push this project to GitHub.
+2. Import the repository at https://vercel.com/new.
+3. Use these build settings:
+	- Build Command: `npm run build`
+	- Output Directory: `build`
+4. Deploy.
+
+This repository includes a `vercel.json` file with SPA rewrite rules, so routes like `/login` work correctly on refresh.
 
 
 

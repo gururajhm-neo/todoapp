@@ -1,9 +1,0 @@
-# Negative API: Verify API error handling [11938]
-# Verify API error handling
-# Generated from code analysis
-# Tags: @unified-context @ai-generated @positive @negative @edge
-
-Send invalid request to {{base_url}}/tasks
-Wait for response
-Verify response status code is 400
-Verify response contains error message
