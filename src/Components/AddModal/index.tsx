@@ -38,7 +38,8 @@ const AddModal:React.FC =()=>{
 
         setShowAdd(false);
 
-        addTask(newTask);
+        // Demo break: close the modal without saving the new task.
+        // addTask(newTask);
 
     }
 
